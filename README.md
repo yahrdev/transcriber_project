@@ -137,10 +137,5 @@ Gateway integration tests need a running MongoDB. Celery tasks are mocked in tes
 
 - [ ] **Update outdated dependencies** — several packages have known vulnerabilities (Dependabot alerts); update them and pin safe versions
 - [ ] **Retries for temporary errors** — retry Celery tasks automatically when the OpenAI API is unavailable or rate-limited
-- [ ] **Stream large uploads** — save uploaded files to disk in chunks instead of reading the whole file into memory
 - [ ] **Per-job file isolation** — store temporary files in a separate folder per job (`/shared/jobs/<job_id>/`) for safe parallel processing
-- [ ] **Split the pipeline into a Celery chain** — separate tasks and queues for download, conversion and transcription
-- [ ] **Real-time progress** — send progress to the browser with SSE or WebSocket instead of polling
-- [ ] **Monitoring** — Flower for Celery, structured logs with `job_id` across all services
-- [ ] **Multiple transcription providers** — local Whisper models and other APIs
 - [ ] **Payment microservice**
