@@ -1,4 +1,4 @@
-Allowed_conversions = {
+ALLOWED_CONVERSIONS = {
     "video_to_audio": [
             ("mp4", "mp3"),
             ("mp3", "wav"),

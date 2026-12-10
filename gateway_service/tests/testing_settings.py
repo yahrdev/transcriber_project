@@ -21,36 +21,34 @@ class TestSettings:
             host = "localhost"
             port = 8000
 
-            DownloaderHost = "localhost"
-            ConverterHost = "localhost"
-            TranscriberHost = "localhost"
+            downloader_host = "localhost"
+            converter_host = "localhost"
+            transcriber_host = "localhost"
 
-            DownloaderPort = 8001
-            ConverterPort = 8002
-            TranscriberPort = 8003
+            downloader_port = 8001
+            converter_port = 8002
+            transcriber_port = 8003
 
-            DownloaderURL = "/download"
-            ConverterURL = "/convert"
-            TranscriberURL = "/transcribe"
+            downloader_path = "/download"
+            converter_path = "/convert"
+            transcriber_path = "/transcribe"
 
-            STORAGE_TYPE = "local"
-            TOOLS_FOLDER = "tools"
+            storage_type = "local"
+            tools_folder = "tools"
 
-            mongo_url = mongo_url = "mongodb://admin:test_password@localhost:27017/?authSource=admin"
+            mongo_url = "mongodb://admin:test_password@localhost:27017/?authSource=admin"
             db_name = "test_gateway_db"
             collection_name = "test_jobs"
-            MAX_UPLOAD_MB = 100
+            max_upload_mb = 100
 
-            DOWNLOADER_OUTPUT_DIR = tempfile.mkdtemp()
-            CONVERTER_OUTPUT_DIR = tempfile.mkdtemp()
-            TRANSCRIBER_OUTPUT_DIR = tempfile.mkdtemp()
-            UPLOADED_FILES_DIR = tempfile.mkdtemp()
-            TEST_FOLDER = os.path.join(
+            downloader_output_dir = tempfile.mkdtemp()
+            converter_output_dir = tempfile.mkdtemp()
+            transcriber_output_dir = tempfile.mkdtemp()
+            uploaded_files_dir = tempfile.mkdtemp()
+            test_folder = os.path.join(
                                         os.path.dirname(os.path.abspath(__file__)),
                                         "files"
                                     )
-
-            UploadedFilesDir = UPLOADED_FILES_DIR
 
             @property
             def http_base(self) -> str:
@@ -58,17 +56,17 @@ class TestSettings:
 
             @property
             def downloader_url(self) -> str:
-                base = f"http://{self.DownloaderHost}:{self.DownloaderPort}"
-                return urljoin(base, self.DownloaderURL)
+                base = f"http://{self.downloader_host}:{self.downloader_port}"
+                return urljoin(base, self.downloader_path)
 
             @property
             def converter_url(self) -> str:
-                base = f"http://{self.ConverterHost}:{self.ConverterPort}"
-                return urljoin(base, self.ConverterURL)
+                base = f"http://{self.converter_host}:{self.converter_port}"
+                return urljoin(base, self.converter_path)
 
             @property
             def transcriber_url(self) -> str:
-                base = f"http://{self.TranscriberHost}:{self.TranscriberPort}"
-                return urljoin(base, self.TranscriberURL)
+                base = f"http://{self.transcriber_host}:{self.transcriber_port}"
+                return urljoin(base, self.transcriber_path)
 
         return _Settings()

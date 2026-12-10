@@ -16,9 +16,9 @@ class TestMediaValidation(unittest.TestCase):
 
     def setUp(self):
         self.settings = TestSettings.generate()
-        self.test_video_filepath = os.path.join(self.settings.TEST_FOLDER, tc.TEST_VIDEO_FILE)
-        self.test_txt_filepath = os.path.join(self.settings.TEST_FOLDER, tc.TEST_TXT_FILE)
-        self.test_corrupted_filepath = os.path.join(self.settings.TEST_FOLDER, tc.TEST_CORRUPTED_FILE)
+        self.test_video_filepath = os.path.join(self.settings.test_folder, tc.TEST_VIDEO_FILE)
+        self.test_txt_filepath = os.path.join(self.settings.test_folder, tc.TEST_TXT_FILE)
+        self.test_corrupted_filepath = os.path.join(self.settings.test_folder, tc.TEST_CORRUPTED_FILE)
 
     def tearDown(self):
         pass

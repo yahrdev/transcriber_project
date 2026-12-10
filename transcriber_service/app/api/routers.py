@@ -41,7 +41,7 @@ def register_router(app, settings):
                         )
                     }
                 })
-    def TranscribeFile(data: SourceData):
+    def transcribe_file(data: SourceData):
 
         """
         Transcribes a file from the provided source and saves it temporarily.

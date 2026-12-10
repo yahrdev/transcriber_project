@@ -62,7 +62,7 @@ class ConvertVideoAudio(Converter):
 
     @classmethod
     def supports(cls):
-        return ac.Allowed_conversions["video_to_audio"]
+        return ac.ALLOWED_CONVERSIONS["video_to_audio"]
 
 
     def convert(self, input_path: str, file_name: str, extension_to: str, extension_from: str = None):
@@ -125,7 +125,7 @@ class CopyAudio(Converter):
 
     @classmethod
     def supports(cls):
-        return ac.Allowed_conversions["copy_audio"]
+        return ac.ALLOWED_CONVERSIONS["copy_audio"]
 
 
     def convert(self, input_path: str, file_name: str, extension_to: str, extension_from: str = None):

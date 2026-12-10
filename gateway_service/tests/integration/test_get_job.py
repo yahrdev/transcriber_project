@@ -18,8 +18,8 @@ import tests.shared_helpers.models as models
 def create_job(client, settings, mock_pipeline_clients, downloader_side_effect=None):
     """Creates a job through POST /jobs. Returns (job_id, path of the expected result file)."""
     json_data = copy.deepcopy(post_cases["valid_reference"]["request_json"])
-    json_data["source"] = os.path.join(settings.TEST_FOLDER, json_data["source"])
-    result_path = os.path.join(settings.TEST_FOLDER,
+    json_data["source"] = os.path.join(settings.test_folder, json_data["source"])
+    result_path = os.path.join(settings.test_folder,
                                get_cases["completed_job_existing_file"]["result_disk_file"])
 
     create_microservices_mocks(mock_pipeline_clients,

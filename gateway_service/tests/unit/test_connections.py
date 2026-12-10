@@ -26,7 +26,7 @@ class TestConnections(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def CreateMock(self, mock_post, 
+    def create_mock(self, mock_post, 
                    status_code = None, 
                    return_value = None, 
                    ok = None, 
@@ -47,7 +47,7 @@ class TestConnections(unittest.TestCase):
         case = c_cases.connections_success_case
         with patch("app.microservices.connections.requests.post") as mock_post:
             expected_response = case["response_json"]
-            self.CreateMock( mock_post, 
+            self.create_mock( mock_post, 
                    status_code = case["response_status_code"], 
                    return_value = expected_response, 
                    ok = True)
@@ -65,7 +65,7 @@ class TestConnections(unittest.TestCase):
     def test_create_and_post_connection_error(self):
         case = c_cases.connections_microservice_unavailable_case
         with patch("app.microservices.connections.requests.post") as mock_post:
-            self.CreateMock( mock_post, 
+            self.create_mock( mock_post, 
                    status_code = case["response_status_code"],
                    side_effect=requests.exceptions.ConnectionError(),  
                    ok = False)
@@ -86,12 +86,12 @@ class TestConnections(unittest.TestCase):
             with self.subTest(case=case_name):
                 with patch("app.microservices.connections.requests.post") as mock_post:
                     if case["response_json"] is not None:
-                        self.CreateMock( mock_post, 
+                        self.create_mock( mock_post, 
                             status_code = case["response_status_code"], 
                             return_value = case["response_json"], 
                             ok = True)
                     else:
-                        self.CreateMock( mock_post, 
+                        self.create_mock( mock_post, 
                             status_code = case["response_status_code"], 
                             response_side_effect = JSONDecodeError("Invalid JSON", "", 0),
                             ok = True)
@@ -111,7 +111,7 @@ class TestConnections(unittest.TestCase):
         for case_name, case in cases.items():
             with self.subTest(case=case_name):
                 with patch("app.microservices.connections.requests.post") as mock_post:
-                    self.CreateMock(mock_post, 
+                    self.create_mock(mock_post, 
                         status_code = case["response_status_code"], 
                         return_value = case["response_json"], 
                         ok = False)
@@ -129,7 +129,7 @@ class TestConnections(unittest.TestCase):
     def test_create_and_post_wrong_error(self):
         case = c_cases.connections_wrong_error_response_case
         with patch("app.microservices.connections.requests.post") as mock_post:
-            self.CreateMock(mock_post, 
+            self.create_mock(mock_post, 
                         status_code = case["response_status_code"], 
                         return_value = case["response_json"], 
                         ok = False)

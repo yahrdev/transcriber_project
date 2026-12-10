@@ -127,7 +127,7 @@ class TestJobPipeline(unittest.TestCase):
                                            file_extension=self.test_file_extension_video)
 
     def test_start_upload_file_too_big(self):
-        self.test_file.size = self.settings.MAX_UPLOAD_MB * 1024 * 1024 + 1
+        self.test_file.size = self.settings.max_upload_mb * 1024 * 1024 + 1
 
         with (
             patch("app.services.job_pipeline.validate_language", return_value="en"),

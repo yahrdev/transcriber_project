@@ -10,6 +10,6 @@ from config import settings
 
 celery_app = Celery(
     "gateway",
-    broker=settings.REDIS_URL,  # Redis keeps the queue of tasks
+    broker=settings.redis_url,  # Redis keeps the queue of tasks
     include=["app.tasks"],  # modules with tasks that the worker has to load
 )

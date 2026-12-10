@@ -9,8 +9,8 @@ from app.exceptions.exceptions import AppError
 
 class JobService:
     def __init__(self, settings):
-        from app.db.job_repository import Jobs_Collection
-        self.job_db = Jobs_Collection(settings=settings)
+        from app.db.job_repository import JobsCollection
+        self.job_db = JobsCollection(settings=settings)
 
     def get_file_path_name_by_job_id(self, job_id):
 
@@ -41,7 +41,7 @@ class JobService:
 
     def create_document(self, job_id, client_id = None, source_type: job_models.JobSourceType = None, source = None):
         self.job_id = job_id
-        NewJob = job_models.Job(job_id=job_id, 
+        new_job = job_models.Job(job_id=job_id, 
                         client_id=client_id, 
                         status=job_models.JobStatus.pending, 
                         source_type=source_type,
@@ -52,7 +52,7 @@ class JobService:
                         created_at=datetime.utcnow(),
                         updated_at=datetime.utcnow()
                         )
-        self.job_db.insert(NewJob)
+        self.job_db.insert(new_job)
         
 
     def update_document(self, job_id, source: str = None, filename: str = None, job_status: job_models.JobStatus = None, result_file_path: str = None, error: job_models.JobError = None):

@@ -88,7 +88,7 @@ def check_supported_extensions(value: str):
     """
     supported_exts = {
                 exc
-                for conversions in ac.Allowed_conversions.values()
+                for conversions in ac.ALLOWED_CONVERSIONS.values()
                 for pair in conversions
                 for exc in pair
     }

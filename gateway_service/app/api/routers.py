@@ -92,7 +92,7 @@ def register_router(app, settings):
         The response (202) contains only job_id, the worker converts
         and transcribes the file in the background.
 
-        Files bigger than MAX_UPLOAD_MB are rejected with 413 (BIG_FILE).
+        Files bigger than max_upload_mb (MAX_UPLOAD_MB in .env) are rejected with 413 (BIG_FILE).
         """
 
         request.state.form_data = {

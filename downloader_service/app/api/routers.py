@@ -41,7 +41,7 @@ def register_router(app, settings):
                         )
                     }
                 })
-    def Download_File(data: SourceData):
+    def download_file(data: SourceData):
 
         """
         Downloads a file from the provided source and saves it temporarily.

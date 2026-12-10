@@ -18,7 +18,7 @@ import tests.shared_helpers.models as models
 def build_reference_json(case, settings):
     json_data = copy.deepcopy(case["request_json"])
     if "source" in json_data:
-        json_data["source"] = os.path.join(settings.TEST_FOLDER, json_data["source"])
+        json_data["source"] = os.path.join(settings.test_folder, json_data["source"])
     return json_data
 
 

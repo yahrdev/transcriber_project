@@ -71,7 +71,7 @@ class LocalStorageFileManager(FileManager):
 
     
     def get_tmp_dir(self) -> str:
-        workdir = self._settings.UploadedFilesDir
+        workdir = self._settings.uploaded_files_dir
         os.makedirs(workdir, exist_ok=True) # create tmp workdir
         return workdir
         
@@ -101,7 +101,7 @@ class LocalStorageFileManager(FileManager):
         
     def get_ffmpeg_path(self) -> str:
         ffmpeg_binary = "ffmpeg.exe" if platform.system() == "Windows" else "ffmpeg"
-        custom_path = os.path.join(self._settings.TOOLS_FOLDER, ffmpeg_binary)
+        custom_path = os.path.join(self._settings.tools_folder, ffmpeg_binary)
 
         if os.path.exists(custom_path):
             return custom_path
@@ -134,9 +134,9 @@ class LocalStorageFileManager(FileManager):
         # Works for single-file jobs, but should be replaced with job_id-based file isolation
         # (e.g., /shared/jobs/<job_id>/...) to support concurrency and scaling.
 
-        self._delete_files_by_base_name(self._settings.DOWNLOADER_OUTPUT_DIR, filename)
-        self._delete_files_by_base_name(self._settings.CONVERTER_OUTPUT_DIR, filename)
-        self._delete_files_by_base_name(self._settings.UPLOADED_FILES_DIR, filename)
+        self._delete_files_by_base_name(self._settings.downloader_output_dir, filename)
+        self._delete_files_by_base_name(self._settings.converter_output_dir, filename)
+        self._delete_files_by_base_name(self._settings.uploaded_files_dir, filename)
 
     
 
@@ -155,8 +155,8 @@ def get_file_manager(settings) -> FileManager:
     Factory function to retrieve the appropriate file manager implementation based on settings.
     """
 
-    manager_class = file_manager_registry.get(settings.STORAGE_TYPE)
+    manager_class = file_manager_registry.get(settings.storage_type)
     if not manager_class:
-        raise AppError("FILE_MANAGER_NOT_IMPLEMENTED", type=settings.STORAGE_TYPE)
+        raise AppError("FILE_MANAGER_NOT_IMPLEMENTED", type=settings.storage_type)
     return manager_class(settings)
 

@@ -12,11 +12,10 @@ services:
       - mongo
       - redis
     environment:
-      DownloaderHost: downloader_service
-      ConverterHost: converter_service
-      TranscriberHost: transcriber_service
-      mongo_url: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/${MONGO_DB_NAME}?authSource=admin
-      UploadedFilesDir: /shared/uploaded_files
+      DOWNLOADER_HOST: downloader_service
+      CONVERTER_HOST: converter_service
+      TRANSCRIBER_HOST: transcriber_service
+      MONGO_URL: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/${MONGO_DB_NAME}?authSource=admin
       DOWNLOADER_OUTPUT_DIR: /shared/downloader_output
       CONVERTER_OUTPUT_DIR: /shared/converter_output
       TRANSCRIBER_OUTPUT_DIR: /shared/transcriber_output
@@ -104,11 +103,10 @@ services:
       - converter_service
       - transcriber_service
     environment:
-      DownloaderHost: downloader_service
-      ConverterHost: converter_service
-      TranscriberHost: transcriber_service
-      mongo_url: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/${MONGO_DB_NAME}?authSource=admin
-      UploadedFilesDir: /shared/uploaded_files
+      DOWNLOADER_HOST: downloader_service
+      CONVERTER_HOST: converter_service
+      TRANSCRIBER_HOST: transcriber_service
+      MONGO_URL: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/${MONGO_DB_NAME}?authSource=admin
       DOWNLOADER_OUTPUT_DIR: /shared/downloader_output
       CONVERTER_OUTPUT_DIR: /shared/converter_output
       TRANSCRIBER_OUTPUT_DIR: /shared/transcriber_output

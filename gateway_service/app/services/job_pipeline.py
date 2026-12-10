@@ -57,7 +57,7 @@ class JobPipeline:
         try:
             file_name = None
             size_bytes = file.size
-            if size_bytes > self._settings.MAX_UPLOAD_MB * 1024 * 1024:  # check before reading, so a big file is not loaded into memory
+            if size_bytes > self._settings.max_upload_mb * 1024 * 1024:  # check before reading, so a big file is not loaded into memory
                raise AppError("BIG_FILE")
             content = file.file.read()
             file.file.seek(0)

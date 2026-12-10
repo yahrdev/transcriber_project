@@ -17,7 +17,7 @@ import tests.shared_helpers.models as models
 
 def post_upload(client, settings, case):
     """Sends the file described in the test case to POST /jobs/upload."""
-    test_file_path = os.path.join(settings.TEST_FOLDER, case.get("disk_file"))
+    test_file_path = os.path.join(settings.test_folder, case.get("disk_file"))
     content_type = mimetypes.guess_type(test_file_path)[0]
 
     with open(test_file_path, "rb") as f:

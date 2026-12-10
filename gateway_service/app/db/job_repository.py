@@ -8,7 +8,7 @@ from app.models.job_schemas import Job
 from app.exceptions.exceptions import AppError
 from app.db.client import generate_db
 
-class Jobs_Collection:
+class JobsCollection:
 
     def __init__(self, settings):
         self.jobs_collection = generate_db(settings=settings)

@@ -17,11 +17,11 @@ class TestLocalStorageFileManager(unittest.TestCase):
     def setUp(self):
         self.settings = TestSettings.generate()
         self.fm = LocalStorageFileManager(self.settings)
-        self.test_txt_filepath = os.path.join(self.settings.TEST_FOLDER, tc.TEST_TXT_FILE)
+        self.test_txt_filepath = os.path.join(self.settings.test_folder, tc.TEST_TXT_FILE)
 
     def tearDown(self):
-        if os.path.exists(self.settings.UploadedFilesDir):
-            shutil.rmtree(self.settings.UploadedFilesDir)
+        if os.path.exists(self.settings.uploaded_files_dir):
+            shutil.rmtree(self.settings.uploaded_files_dir)
 
         
 
@@ -36,7 +36,7 @@ class TestLocalStorageFileManager(unittest.TestCase):
         Should successfully return correct directory
         """
         returndir = self.fm.get_tmp_dir()
-        self.assertEqual(os.path.normpath(returndir), os.path.normpath(self.settings.UploadedFilesDir))
+        self.assertEqual(os.path.normpath(returndir), os.path.normpath(self.settings.uploaded_files_dir))
 
 
 
@@ -49,8 +49,8 @@ class TestLocalStorageFileManager(unittest.TestCase):
         testfilename = tc.TEST_TXT_FILE_NAME
         returndir, file_name = self.fm.create_tmp_file_path(file_extension = ext, file_name=testfilename)
         self.assertEqual(
-            os.path.commonpath([returndir, self.settings.UploadedFilesDir]),
-            os.path.normpath(self.settings.UploadedFilesDir)
+            os.path.commonpath([returndir, self.settings.uploaded_files_dir]),
+            os.path.normpath(self.settings.uploaded_files_dir)
         )
 
 
@@ -63,7 +63,7 @@ class TestLocalStorageFileManager(unittest.TestCase):
         returned_path, filename = self.fm.create_tmp_file_path(file_extension=ext)
         self.assertTrue(filename)
         returned_path = os.path.normpath(returned_path)
-        self.assertTrue(returned_path.startswith(os.path.normpath(self.settings.UploadedFilesDir)))
+        self.assertTrue(returned_path.startswith(os.path.normpath(self.settings.uploaded_files_dir)))
         self.assertTrue(returned_path.endswith(f"{filename}.{ext}"))
 
 
